@@ -1,4 +1,4 @@
-CREATE TABLE Patients (
+CREATE TABLE IF NOT EXISTS Patients (
 	PatientID VARCHAR(50) PRIMARY KEY,
 	FirstName VARCHAR(50) NOT NULL,
 	LastName VARCHAR(50) NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE Patients (
 	DateOfBirth DATE NOT NULL
 );
 
-CREATE TABLE Doctors (
+CREATE TABLE IF NOT EXISTS Doctors (
 	DoctorID VARCHAR(50) PRIMARY KEY,
 	FirstName VARCHAR(50) NOT NULL,
 	LastName VARCHAR(50) NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABLE Doctors (
 	NPINumber VARCHAR(10) NOT NULL UNIQUE
 );
 
-CREATE TABLE Staff (
+CREATE TABLE IF NOT EXISTS Staff (
 	StaffID VARCHAR(50) PRIMARY KEY,
 	FirstName VARCHAR(50) NOT NULL,
 	LastName VARCHAR(50) NOT NULL,
@@ -27,14 +27,14 @@ CREATE TABLE Staff (
 	UNIQUE (StaffID, LincenseNumber)
 );
 
-CREATE TABLE Insurance (
+CREATE TABLE IF NOT EXISTS Insurance (
 	InsuranceID VARCHAR(50) PRIMARY KEY,
 	PlanName VARCHAR(100) NOT NULL,
 	PayersPhoneNum VARCHAR(15) NOT NULL,
 	BIN VARCHAR(6),
 );
 
-CREATE TABLE Inventory (
+CREATE TABLE IF NOT EXISTS Inventory (
 	InventoryID VARCHAR(50) PRIMARY KEY,
 	DrugName VARCHAR(100) NOT NULL,
 	Brand VARCHAR(100) NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE Inventory (
 	Form ENUM(‘liquid’, ‘pill’, ‘cream’) NOT NULL,
 );
 
-CREATE TABLE PatientInsurance (
+CREATE TABLE IF NOT EXISTS PatientInsurance (
 	PatientID INT NOT NULL,
 	InsuranceID INT NOT NULL,
 	IsPrimary BOOLEAN DEFAULT FALSE,
@@ -51,7 +51,7 @@ CREATE TABLE PatientInsurance (
 	FOREIGN KEY (InsuranceID) REFERENCES Insurance(InsuranceID) ON DELETE CASCADE
 );
 
-CREATE TABLE PrescriptionRecord (
+CREATE TABLE IF NOT EXISTS PrescriptionRecord (
 	PrescriptionID VARCHAR(50) PRIMARY KEY,
 	PatientID INT NOT NULL,
 	DoctorID INT NOT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE PrescriptionRecord (
 	FOREIGN KEY (InventoryID) REFERENCES Inventory(InventoryID),
 );
 
-CREATE TABLE RefillRecord (
+CREATE TABLE IF NOT EXISTS RefillRecord (
 	RefillID VARCHAR(50) PRIMARY KEY,
 	PrescriptionID INT NOT NULL,
 	NumOfRefills INT NOT NULL,
@@ -74,7 +74,7 @@ CREATE TABLE RefillRecord (
 	FOREIGN KEY (StaffID) REFERENCES Staff(StaffID),
 );
 
-CREATE TABLE TransactionRecord (
+CREATE TABLE IF NOT EXISTS TransactionRecord (
 	TransactionID VARCHAR(50) PRIMARY KEY,
 	DateOfPurchase DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	TotalCost DECIMAL(10,2) NOT NULL,
@@ -82,16 +82,16 @@ CREATE TABLE TransactionRecord (
 	PaymentMethod ENUM(‘cash’, ‘card’) NOT NULL,
 	PatientID NOT NULL,
 	StaffID INT NOT NULL,
-  InventoryID INT NOT NULL,
-  PrescriptionID INT NULL,
-  RefillID INT NULL,
-  InsuranceID INT NULL,
-  Copay DECIMAL(10,2) NULL DEFAULT 0.00,
-  FOREIGN KEY (PatientID) REFERENCES Patients(PatientID),
-  FOREIGN KEY (StaffID) REFERENCES Staff(StaffID),
-  FOREIGN KEY (PrescriptionID) REFERENCES PrescriptionRecords(PrescriptionID),
+	InventoryID INT NOT NULL,
+	PrescriptionID INT NULL,
+	RefillID INT NULL,
+	InsuranceID INT NULL,
+	Copay DECIMAL(10,2) NULL DEFAULT 0.00,
+	FOREIGN KEY (PatientID) REFERENCES Patients(PatientID),
+	FOREIGN KEY (StaffID) REFERENCES Staff(StaffID),
+	FOREIGN KEY (PrescriptionID) REFERENCES PrescriptionRecords(PrescriptionID),
 	FOREIGN KEY (RefillID) REFERENCES RefillRecord(RefillID),
 	FOREIGN KEY (InventoryID) REFERENCES Inventory(InventoryID),
-  FOREIGN KEY (InsuranceID) REFERENCES Insurance(InsuranceID)
+	FOREIGN KEY (InsuranceID) REFERENCES Insurance(InsuranceID)
 );
 
