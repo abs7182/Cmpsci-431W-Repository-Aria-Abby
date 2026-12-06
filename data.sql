@@ -1,4 +1,4 @@
-INSERT INTO Patients (patientID, fname, lname, dob, email, phoneNum) VALUES
+INSERT INTO Patients (PatientID, FirstName, LastName, dob, Email, phoneNum) VALUES
 (1000, 'Tom', 'Hanks', '1956-07-09', 'tom.hank1@gmail.com', 2125550114),
 (1001, 'Meryl', 'Streep', '1949-06-22', 'meryl.streep2@yahoo.com', 3105550182),
 (1002, 'Morgan', 'Freeman', '1937-06-01', 'morgan.freeman3@gmail.com', 4155550139),
@@ -10,7 +10,7 @@ INSERT INTO Patients (patientID, fname, lname, dob, email, phoneNum) VALUES
 (1008, 'Scarlett', 'Johansson', '1984-11-22', 'scarjohn@gmail.com', 7205550150),
 (1009, 'Brad', 'Pitt', '1963-12-18', 'bradpitt201@gmail.com', 6304567234);
 
-INSERT INTO Doctors (doctorID, fname, lname, clinic, clinicPhoneNum, NPI) VALUES
+INSERT INTO Doctors (DoctorID, FirstName, LastName, Clinic, ClinicPhoneNum, NPINumber) VALUES
 (2000, 'Justin', 'Reich', 'Oakridge Family Health Clinic', 5123451234, 1000000021),
 (2001, 'Jordan', 'Lee', 'Harborview Primary Care', 3105550182, 1000000020),
 (2002, 'Sam', 'Patel', 'Silverleaf Wellness & Urgent Care', 4145550139,	1000000038),
@@ -22,4 +22,4 @@ INSERT INTO Doctors (doctorID, fname, lname, clinic, clinicPhoneNum, NPI) VALUES
 (2008, 'Quinn', 'Alvarez',	'Bayside Diagnostic & Care Clinic', 3055550176, 1000000095),
 (2009, 'Avery', 'Chen',	'Northstar Holistic Health Partners', 7205550150, 1000000103),;
 
-INSERT INTO Staff (staffID, fname, lname, email, phoneNum, jobTitle, licenseNum, Unique) VALUES
+INSERT INTO Staff (StaffID, FirstName, LastName, Email, PhoneNum, JobTitle, licenseNum, Unique (StaffID, LicenseNumber) VALUES
